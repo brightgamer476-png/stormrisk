@@ -1,0 +1,3 @@
+timestamp,date,lat,lon,spot_id,source,depth_cm,notes
+2024-05-12 19:40,,12.9700,77.5900,,traffic_police,30,"example row, delete"
+,2024-05-13,12.9710,77.5905,,news,,date only is fine for news reports

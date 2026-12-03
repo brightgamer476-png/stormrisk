@@ -1,0 +1,207 @@
+# =====================================================================
+#  Bengaluru Storm Risk — main configuration
+#  Every path is relative to the project folder. Edit freely.
+#  Rename the project by changing project.title (the UI reads it).
+# =====================================================================
+
+project:
+  title: "Bengaluru Storm Risk"
+  # demo = synthetic test city (runs today, numbers mean nothing)
+  # real = your downloaded / requested data in data/raw (without police / RTI reports, the incident history
+  #        is simulated on the real city: see `python -m stormrisk simulate -h`)
+  mode: real
+
+area:
+  crs: "EPSG:32643"                       # UTM 43N, metres. All processing happens in this CRS.
+  real:
+    bbox: [77.40, 12.80, 77.85, 13.20]    # lon_min, lat_min, lon_max, lat_max (Greater Bengaluru, generous)
+  demo:
+    bbox: [77.53, 12.92, 77.64, 13.03]    # the synthetic city is generated inside this box
+
+paths:
+  raw: data/raw
+  demo_raw: data/demo/raw
+  demo_truth: data/demo/truth             # hidden "true" processes of the demo city (pipeline never reads it)
+  processed: data/processed               # outputs: data/processed/<mode>/...
+  reports: reports                        # figures + metrics: reports/<mode>/...
+  cache: data/_cache
+
+# OpenStreetMap download (python -m stormrisk download osm)
+osm:
+  source: geofabrik                       # geofabrik = one extract file (reliable) | overpass = live API queries
+  geofabrik_url: "https://download.geofabrik.de/asia/india/southern-zone-latest.osm.pbf"   # ~530 MB, cached
+  tile_deg: 0.05                          # overpass road request size; central Bengaluru times out on bigger tiles
+  exclude_highway: [service]              # driveways and parking aisles: many, rarely blocking, slow in the app
+
+# ---------------------------------------------------------------------
+# Flood spots: every file in data/raw/flood_spots is merged into one list
+# ---------------------------------------------------------------------
+spots:
+  merge_radius_m: 75                      # points from different lists closer than this become one spot
+  underpass_keywords: ["underpass", "under pass", "subway", "rub", "railway under bridge", "underbridge"]
+
+# ---------------------------------------------------------------------
+# Module 2a: terrain (DEM -> flow directions, accumulation, HAND, depressions)
+# ---------------------------------------------------------------------
+terrain:
+  resolution_m: 30
+  burn_drains: true
+  burn_depth_m: 4.0                       # lower the DEM along mapped drains so routed water follows them
+  stream_threshold_km2: 0.25              # upstream area treated as a channel (flowlines, HAND)
+  local_snap_m: 45                        # "local inflow": largest flow within this radius of the spot
+  drain_snap_m: 150                       # "drain inflow": largest flow within this radius (the nearby drain)
+  depression_min_depth_m: 0.1
+  tpi_radius_m: 300
+
+# ---------------------------------------------------------------------
+# Module 2b: runoff (SCS Curve Number) and the water-to-spot matrix
+# ---------------------------------------------------------------------
+runoff:
+  ia_ratio: 0.2                           # Ia = ia_ratio * S  (0.2 classic TR-55; 0.05 is a newer variant)
+  use_amc: true                           # adjust CN with 5-day antecedent rain (AMC I / II / III)
+  default_hsg: C                          # hydrologic soil group where soil data is missing (A/B/C/D)
+  source_areas: grid                      # grid | wards : the "areas" on the runoff map
+  grid_size_m: 500
+  design_storms_mm: [25, 50, 75, 100]
+  roof_runoff_coef: 0.85
+
+# ---------------------------------------------------------------------
+# Rainfall and storms
+# ---------------------------------------------------------------------
+rain:
+  interval_min: 15
+  inter_event_hours: 3                    # a dry gap this long separates two storms
+  wet_mm_per_15min: 1.0                   # a slot is "wet" if some gauge gets this much (drizzle does not chain storms)
+  min_event_mm: 10                        # a storm must reach this depth at one gauge at least
+  dayfirst: true                          # 05-06-2024 means 5 June
+  cumulative: auto                        # KSNDMC gauges often report rain accumulated since 08:30 -> auto-detect
+  day_start_hour: 8.5                     # Indian met day starts 08:30 IST
+  imd_correction: true                    # scale each day's rain to IMD's gauge-based daily grid (data/raw/imd_rainfall)
+  imd_min_series_mm: 1.0                  # only days where the series itself has at least this much rain are scaled
+  imd_max_factor: 10.0                    # cap on the daily scale factor (a drizzle day is not turned into a cloudburst)
+  gauge_method: nearest                   # nearest | idw
+  idw_k: 3
+
+# ---------------------------------------------------------------------
+# Labels
+# ---------------------------------------------------------------------
+labels:
+  match_radius_m: 300                     # waterlogging report -> nearest spot within this distance
+  window_before_h: 1                      # report counts for a storm from (start - 1 h) ...
+  window_after_h: 8                       # ... to (end + 8 h)
+  treefall_match_radius_m: 40             # tree-fall report -> nearest road segment within this distance
+
+complaints:
+  flood_keywords: ["water log", "waterlog", "flood", "storm water", "stormwater", "swd", "rain water", "drain overflow", "inundat", "stagnat"]
+  treefall_keywords: ["fallen", "fell", "fall", "uproot", "collapsed", "broken branch", "branch broke", "branch fell"]
+  exclude_keywords: ["prun", "trim", "permission"]
+  forest_category_keywords: ["forest", "tree", "horticult"]
+  storm_days_after: 2                     # complaints up to N days after a storm count towards it
+
+# ---------------------------------------------------------------------
+# Module 1: waterlogging model
+# ---------------------------------------------------------------------
+waterlogging:
+  features:
+    rain: [rain_total_mm, rain_max15_mm, rain_max30_mm, rain_max60_mm, rain_ante24_mm, rain_ante5d_mm, storm_hours]
+    inflow: [inflow_local_m3, inflow_local_peak60_m3, inflow_drain_m3, inflow_drain_peak60_m3]
+    static: [depression_depth_m, depression_volume_m3, slope_deg, tpi_m, hand_m, local_area_km2, drain_area_km2,
+             built_share_up, cn_mean_up, dist_drain_m, dist_lake_m, underpass]
+    calendar: []                          # [month] is possible but tends to learn WHEN reports were collected, not floods
+  use_spot_id: false                      # true lets the model learn each spot's own base rate
+  lightgbm:
+    n_estimators: 400
+    learning_rate: 0.03
+    num_leaves: 15
+    min_child_samples: 20
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.8
+    reg_lambda: 1.0
+    verbose: -1
+  monotone_increasing: [rain_total_mm, rain_max15_mm, rain_max30_mm, rain_max60_mm,
+                        inflow_local_m3, inflow_local_peak60_m3, inflow_drain_m3, inflow_drain_peak60_m3]
+  cv_folds: 5
+  rule_mm_per_hour: 50                    # KSNDMC high-intensity alert
+  probability_threshold: 0.5
+  bootstrap: 1000
+  threshold_scan_mm: [5, 150, 5]          # per-spot threshold search: start, stop, step (max 60-min rain)
+
+# ---------------------------------------------------------------------
+# Module 3: tree-fall model
+# ---------------------------------------------------------------------
+treefall:
+  segment_length_m: 100
+  tree_buffer_m: 15                       # trees within this distance of a road segment belong to it
+  big_girth_cm: 150
+  negatives_per_positive: 30              # case-control sampling of non-fall segment-storms (weights correct it)
+  poor_health_keywords: ["poor", "dead", "dying", "diseased", "leaning", "hollow", "bad", "decay", "dry"]
+  features:
+    weather: [gust_max_kmh, rain_total_mm, rain_max60_mm, rain_ante24_mm, rain_ante5d_mm]
+    trees: [n_trees, n_big, max_girth_cm, mean_girth_cm, max_height_m, basal_area_m2, share_prone, n_prone_big,
+            share_poor, canopy_max_m, concrete_pct]
+    road: [road_width_m, road_rank]
+    calendar: []                          # see the note on calendar features above
+  lightgbm:
+    n_estimators: 400
+    learning_rate: 0.03
+    num_leaves: 15
+    min_child_samples: 20
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.8
+    reg_lambda: 1.0
+    verbose: -1
+  monotone_increasing: [gust_max_kmh, rain_total_mm, n_trees, n_big, max_girth_cm]
+  cv_folds: 5
+  top_share: 0.05                         # "recall in the top 5% riskiest segments" metric
+
+# ---------------------------------------------------------------------
+# Combined road risk, crews, pruning
+# ---------------------------------------------------------------------
+risk:
+  water_radius_m: 150                     # a road segment inherits the flood risk of spots within this distance
+  horizons_h: [0, 1, 3, 6]
+crews:
+  radius_km: 3.0
+  detour_factor: 1.3                      # straight-line distance * this ~ road distance
+  default_pumps: 6
+  default_tree_teams: 6
+  pruning_design_gust_kmh: 70
+  pruning_design_rain_mm: 50
+  pruning_list_size: 200
+
+# ---------------------------------------------------------------------
+# Module 2c: rain-capture planner
+# ---------------------------------------------------------------------
+planner:
+  design_storm_mm: 75                     # storm the plan is optimised for
+  capacity_storm_mm: 30                   # before the ML model exists: assume each spot copes with this storm
+  capacity_source: auto                   # auto = model thresholds if trained, else capacity_storm_mm
+  budget_inr: 50000000                    # Rs 5 crore
+  objective: excess_share                 # excess_share = share of each spot's overload removed; excess = m3 above capacity; total = all water
+  groundwater_bonus: 0.3                  # extra weight for recharge where groundwater is falling
+  min_roof_m2: 300
+  min_open_space_m2: 1000
+  max_candidates: 20000
+
+# ---------------------------------------------------------------------
+# Live mode, web, alerts
+# ---------------------------------------------------------------------
+live:
+  forecast_url: "https://api.open-meteo.com/v1/forecast"
+  archive_url: "https://archive-api.open-meteo.com/v1/archive"
+  past_days: 2
+  forecast_days: 2
+  refresh_minutes: 30
+
+web:
+  host: 127.0.0.1
+  port: 8000
+  max_segments: 100000                    # road segments in the app's map file (all are still modelled)
+
+alerts:
+  telegram_token_env: TELEGRAM_BOT_TOKEN
+  min_probability: 0.5
+  repeat_hours: 6          # do not warn the same person about the same spot again within this time
+  max_forecast_age_minutes: 90   # never alert from an old forecast (e.g. when the internet is down)

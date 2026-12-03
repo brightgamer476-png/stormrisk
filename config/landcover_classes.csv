@@ -1,0 +1,15 @@
+# Land-cover codes -> curve-number class. Default rows are ESA WorldCover 2021 v200 codes.
+# If you use ISRO Bhuvan LULC or another map, add its codes here (code must be unique) and set landcover_source in the row.
+# is_built marks paved / built-up land (used for "paved share upstream"); runoff_coef is only used by the demo city's hidden truth and for display.
+code,name,cn_class,is_built,is_water,is_tree,runoff_coef,landcover_source
+10,Tree cover,woods_good,0,0,1,0.20,ESA WorldCover
+20,Shrubland,brush_fair,0,0,0,0.30,ESA WorldCover
+30,Grassland,pasture_fair,0,0,0,0.35,ESA WorldCover
+40,Cropland,row_crops_good,0,0,0,0.40,ESA WorldCover
+50,Built-up,urban_built,1,0,0,0.85,ESA WorldCover
+60,Bare / sparse vegetation,bare_soil,0,0,0,0.55,ESA WorldCover
+70,Snow and ice,pasture_fair,0,0,0,0.35,ESA WorldCover
+80,Permanent water bodies,water,0,1,0,1.00,ESA WorldCover
+90,Herbaceous wetland,wetland,0,0,0,0.60,ESA WorldCover
+95,Mangroves,wetland,0,0,1,0.60,ESA WorldCover
+100,Moss and lichen,pasture_fair,0,0,0,0.35,ESA WorldCover

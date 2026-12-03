@@ -1,0 +1,11 @@
+# Rain-capture structure types used by the planner.
+# !!! Cost and capacity values marked PLACEHOLDER must be replaced with figures from the KSCST Rainwater Harvesting Cell / BWSSB
+# !!! before any number from the planner goes into the paper.
+# type          : name used in outputs
+# applies_to    : roof (building footprints) or open_space (parks, playgrounds, public open land)
+# storage_l_per_m2 : storage built per m2 of roof (roof types)
+# capacity_m3_per_unit : water one unit removes in one storm (open-space types)
+# m2_per_unit / max_units : how many units fit on an open space
+type,applies_to,storage_l_per_m2,capacity_m3_per_unit,m2_per_unit,max_units,cost_fixed_inr,cost_per_m3_inr,cost_per_unit_inr,recharge,notes
+roof_storage,roof,60,,,,45000,8000,,0,"60 L per m2 of roof follows BWSSB guidance (as summarised by Mygate); Rs 45000 fixed = complete household system without a new sump (StudioMatrx 2026); Rs 8000 per m3 storage = PLACEHOLDER (CSE India older tank rates Rs 3-11 per litre)"
+recharge_well,open_space,,10,250,40,,,60000,1,"PLACEHOLDER capacity per well per storm and PLACEHOLDER cost; BWSSB recharge wells are dug 10-14 m deep (Deccan Herald May 2024)"

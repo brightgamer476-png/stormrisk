@@ -1,0 +1,15 @@
+# SCS curve numbers (antecedent moisture condition II) by cover class and hydrologic soil group.
+# Source: USDA NRCS, Urban Hydrology for Small Watersheds, TR-55 (1986), Tables 2-2a, 2-2b, 2-2c.
+# Rows marked "assumed" have no TR-55 entry; change them if you find a better local value.
+cn_class,A,B,C,D,source
+urban_built,89,92,94,95,TR-55 2-2a commercial and business (85% impervious)
+residential_medium,77,85,90,92,TR-55 2-2a residential 1/8 acre or less (65% impervious)
+impervious,98,98,98,98,TR-55 2-2a paved parking lots and roofs
+open_space_good,39,61,74,80,TR-55 2-2a open space good condition (>75% grass)
+woods_good,30,55,70,77,TR-55 2-2c woods good condition
+brush_fair,35,56,70,77,TR-55 2-2c brush fair condition
+pasture_fair,49,69,79,84,TR-55 2-2c pasture/grassland fair condition
+row_crops_good,67,78,85,89,TR-55 2-2b row crops straight row good condition
+bare_soil,77,86,91,94,TR-55 2-2a newly graded areas (pervious only)
+water,100,100,100,100,assumed: rain on water surfaces becomes flow
+wetland,85,85,85,85,assumed

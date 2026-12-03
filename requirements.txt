@@ -1,0 +1,31 @@
+# Core (pip install -r requirements.txt)
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+scikit-learn>=1.3
+lightgbm>=4.0
+geopandas>=0.14
+shapely>=2.0
+pyproj>=3.5
+pyogrio>=0.7
+rasterio>=1.3
+pyarrow>=14
+pyyaml>=6
+requests>=2.31
+matplotlib>=3.7
+joblib>=1.3
+
+# Speed: terrain processing is ~50x faster with numba (optional, but install it)
+numba>=0.59
+
+# Downloading Google Open Buildings (S2 cell maths)
+s2sphere>=0.2.5
+
+# Web app backend
+fastapi>=0.110
+uvicorn>=0.27
+python-multipart>=0.0.9
+
+# Tests (httpx2: the web API tests' client, needed by current Starlette)
+pytest>=7
+httpx2>=2.16

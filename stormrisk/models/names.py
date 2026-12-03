@@ -1,0 +1,47 @@
+"""Plain-language names for model features (used in SHAP explanations, reports and the app)."""
+
+FEATURE_LABELS = {
+    "rain_total_mm": "Storm rain (total)",
+    "rain_max15_mm": "Wettest 15 minutes",
+    "rain_max30_mm": "Wettest 30 minutes",
+    "rain_max60_mm": "Wettest hour",
+    "rain_ante24_mm": "Rain in the 24 h before",
+    "rain_ante5d_mm": "Rain in the 5 days before (wet ground)",
+    "storm_hours": "Storm duration",
+    "inflow_local_m3": "Water from its own catchment",
+    "inflow_local_peak60_m3": "Peak-hour water from its own catchment",
+    "inflow_drain_m3": "Water carried past by the nearby drain",
+    "inflow_drain_peak60_m3": "Peak-hour water in the nearby drain",
+    "depression_depth_m": "Depth of the local dip",
+    "depression_volume_m3": "Size of the local dip",
+    "slope_deg": "Slope",
+    "tpi_m": "Height relative to surroundings",
+    "hand_m": "Height above the nearest drain",
+    "local_area_km2": "Own catchment area",
+    "drain_area_km2": "Drain catchment area",
+    "built_share_up": "Paved share upstream",
+    "cn_mean_up": "Runoff potential upstream",
+    "dist_drain_m": "Distance to a drain",
+    "dist_lake_m": "Distance to a lake",
+    "underpass": "Underpass",
+    "month": "Month",
+    "spot_code": "Spot's own history",
+    "gust_max_kmh": "Strongest wind gust",
+    "n_trees": "Number of trees",
+    "n_big": "Number of big trees",
+    "max_girth_cm": "Girth of the biggest tree",
+    "mean_girth_cm": "Average girth",
+    "max_height_m": "Tallest tree",
+    "basal_area_m2": "Total trunk area",
+    "share_prone": "Share of fall-prone species",
+    "n_prone_big": "Big trees of fall-prone species",
+    "share_poor": "Share of trees in poor health",
+    "canopy_max_m": "Canopy height (satellite)",
+    "concrete_pct": "Concrete around roots",
+    "road_width_m": "Road width",
+    "road_rank": "Road class (1 = biggest)",
+}
+
+
+def label(f: str) -> str:
+    return FEATURE_LABELS.get(f, f.replace("_", " "))

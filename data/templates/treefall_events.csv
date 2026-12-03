@@ -1,0 +1,2 @@
+timestamp,date,lat,lon,source,species,girth_cm,notes
+2024-05-12 20:10,,12.9700,77.5900,rti_forest_cell,Gulmohar,180,"example row, delete"

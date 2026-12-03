@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stormrisk"
+version = "0.1.0"
+description = "Predict storm road blockages (waterlogging + tree falls) and plan rain capture, on open and government data"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "scipy>=1.10",
+  "scikit-learn>=1.3",
+  "lightgbm>=4.0",
+  "geopandas>=0.14",
+  "shapely>=2.0",
+  "pyproj>=3.5",
+  "pyogrio>=0.7",
+  "rasterio>=1.3",
+  "pyarrow>=14",
+  "pyyaml>=6",
+  "requests>=2.31",
+  "matplotlib>=3.7",
+  "joblib>=1.3",
+]
+
+[project.optional-dependencies]
+fast = ["numba>=0.59"]
+download = ["s2sphere>=0.2.5"]
+web = ["fastapi>=0.110", "uvicorn>=0.27", "python-multipart>=0.0.9"]
+db = ["sqlalchemy>=2.0", "geoalchemy2>=0.14", "psycopg[binary]>=3.1"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+stormrisk = "stormrisk.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["stormrisk*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,116 @@
+# How the readers find columns in messy files.
+# For every layer: canonical_name -> list of names it may appear under.
+# Matching ignores case, spaces and punctuation ("Girth (cm)" matches "girth_cm").
+# If a file uses a name not listed here, add it, or pin it in config overrides (see docs/DATA_GUIDE.md).
+# Run  python -m stormrisk inspect <file> --layer trees  to see what gets matched.
+
+common:
+  lat: [lat, latitude, lattitude, lat_dd, y_coord, ycoord, y]
+  lon: [lon, lng, long, longitude, lon_dd, x_coord, xcoord, x]
+  wkt: [wkt, geometry, geom, the_geom, shape]
+
+flood_spots:
+  name: [name, spot_name, location_name, location, place, locality, spot, point_name, area_name, area, landmark]
+  ward: [ward_name, ward, ward_no]
+  underpass: [underpass, is_underpass]
+
+gauges:
+  gauge_id: [gauge_id, station_id, station_code, stn_code, stn_id, trg_id, code, id, station, sl_no]
+  name: [name, station_name, stn_name, location, place, hobli, gauge_name]
+
+rainfall:
+  gauge_id: [gauge_id, station_id, station_code, stn_code, stn_id, station, code, trg_id, name, station_name]
+  timestamp: [timestamp, datetime, date_time, time_stamp, time, date]
+  rain_mm: [rain_mm, rainfall_mm, rainfall, rain, rf_mm, rf, precipitation, precip, value, rain_fall]
+
+wind_stations:
+  station_id: [station_id, station_code, stn_id, code, id, station]
+  name: [name, station_name, location, place]
+
+wind:
+  station_id: [station_id, station_code, stn_id, station, code, name]
+  timestamp: [timestamp, datetime, date_time, time, date]
+  gust_kmh: [gust_kmh, gust_kph, wind_gust_kmh, max_gust_kmh, gust, wind_gust, max_gust, gust_speed]
+  gust_ms: [gust_ms, gust_mps, wind_gust_ms, max_gust_ms]
+
+events:
+  timestamp: [timestamp, datetime, date_time, reported_at, report_time, time]
+  date: [date, event_date, day, reported_date]
+  spot_id: [spot_id]
+  source: [source, reported_by, agency, data_source]
+  depth_cm: [depth_cm, depth, water_depth, water_depth_cm]
+  notes: [notes, remarks, description, location, place, details]
+  species: [species, tree_species]
+  girth_cm: [girth_cm, girth]
+
+label_sources:
+  source: [source, name]
+  applies_to: [applies_to, layer, used_for, for]
+  start_date: [start_date, start, from, from_date]
+  end_date: [end_date, end, to, to_date]
+  negative_weight: [negative_weight, neg_weight, weight]
+
+trees:
+  tree_id: [tree_id, treeid, tree_no, tree_number, uid, objectid, id]
+  species: [species, species_name, botanical_name, scientific_name, tree_species, tree_name, treename, common_name, name]
+  girth_cm: [girth_cm, girth_cms, girth_in_cm, gbh_cm, gbh, girth, circumference, trunk_girth]
+  height_m: [height_m, height_in_m, tree_height, height, ht]
+  canopy: [canopy_type, canopy, canopy_shape, crown_type, crown]
+  health: [health, health_condition, tree_health, tree_condition, condition, status]
+  ward: [ward_name, ward, ward_no, wardname]
+  zone: [zone_name, zone]
+
+complaints:
+  complaint_id: [complaint_id, grievance_id, id]
+  category: [category]
+  sub_category: [sub_category, subcategory, sub_cat]
+  date: [grievance_date, complaint_date, created_date, created_on, date]
+  ward: [ward_name, ward, ward_no]
+  status: [grievance_status, status]
+  remarks: [staff_remarks, remarks]
+
+roads:
+  osm_id: [osm_id, id, road_id]
+  highway: [highway, fclass, road_type, road_class, type, class]
+  name: [name, road_name]
+  width: [width_m, width, road_width]
+  lanes: [lanes]
+  tunnel: [tunnel]
+  layer: [layer]
+
+drains:
+  name: [name, drain_name]
+  drain_class: [drain_class, hierarchy, drain_type, category, class, type]
+
+lakes:
+  name: [name, lake_name]
+
+wards:
+  ward_name: [ward_name, wardname, ward_nam, name, ward]
+  ward_no: [ward_no, ward_number, wardno, ward_num, ward_id, kgisward_n, id]
+
+buildings:
+  area_m2: [area_in_meters, area_m2, area, shape_area]
+  confidence: [confidence]
+  kind: [kind, amenity, building, type, use, usage]
+  name: [name]
+
+public_sites:
+  name: [name]
+  kind: [kind, leisure, amenity, landuse, type, category]
+
+rwh_existing:
+  address: [address, name, building]
+
+groundwater:
+  well_id: [well_id, well_no, station, site_id, station_code, id]
+  date: [date, measurement_date, obs_date, year]
+  depth_m: [depth_to_water_m, depth_m, dtw_m, dtw, water_level_mbgl, level_mbgl, wl_mbgl, depth]
+
+root_concrete:
+  concrete_pct: [concrete_pct, concrete_percent, percent_concrete, concrete, paved_pct]
+  date: [date, survey_date]
+
+depots:
+  name: [name, depot, office]
+  kind: [kind, type]

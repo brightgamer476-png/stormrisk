@@ -1,0 +1,32 @@
+# Tree species table used by the tree-fall model.
+# aliases: names that may appear in the census (matching ignores case, spaces and punctuation; ';' separates names).
+# size_class: rough adult size used only for sanity checks and the demo city.
+# prone: 1 = cited as fall-prone in Bengaluru sources (see evidence). Blank = no claim either way.
+#        This is a PRIOR feature only; the model learns the real effect from data.
+species,aliases,size_class,prone,evidence
+Delonix regia,Gulmohar;Gulmohur;Gul mohar;Flame tree;Royal poinciana;May flower,large,1,"Brittle soft wood, often decayed inside (Dr S V Hittalmani, Deccan Herald 'Fall after')"
+Samanea saman,Rain tree;Raintree;Albizia saman;Enterolobium saman,large,1,"Wide branch angles, falls in gusty wind (Deccan Herald 'Fall after')"
+Spathodea campanulata,African tulip;African tulip tree;Spathodea;Fountain tree,large,1,"Described as always at risk of uprooting (Deccan Herald 'Fall after')"
+Peltophorum pterocarpum,Copper pod;Yellow flame;Peltophorum;Rusty shield bearer,large,,
+Pongamia pinnata,Honge;Millettia pinnata;Indian beech;Karanj;Pongam,medium,,Most common census species (24%; OpenCity)
+Swietenia mahagoni,Mahogany;American mahogany;Swietenia macrophylla,large,,
+Tabebuia rosea,Rosy trumpet;Pink trumpet;Tabebuia;Pink poui,medium,,
+Saraca asoca,Ashoka;Asoka;Sita ashoka,small,,OpenCity notes possible confusion with Polyalthia longifolia
+Polyalthia longifolia,False ashoka;Mast tree;Monoon longifolium;Ashoka (false),medium,,
+Ficus benghalensis,Banyan;Ala mara;Aalada mara;Bargad,large,,
+Ficus religiosa,Peepal;Pipal;Arali;Bodhi;Sacred fig,large,,
+Azadirachta indica,Neem;Bevu;Margosa,medium,,
+Tamarindus indica,Tamarind;Hunase;Imli,large,,
+Mangifera indica,Mango;Maavu,large,,
+Eucalyptus,Eucalyptus;Nilgiri;Eucalyptus globulus;Eucalyptus tereticornis,large,,
+Grevillea robusta,Silver oak;Grevillea,large,,
+Millingtonia hortensis,Indian cork tree;Cork tree;Akash mallige;Akasha mallige;Tree jasmine,large,,
+Terminalia catappa,Indian almond;Badami;Tropical almond,medium,,
+Jacaranda mimosifolia,Jacaranda,medium,,
+Acacia auriculiformis,Earleaf acacia;Acacia;Australian babul,medium,,
+Vachellia nilotica,Acacia nilotica;Babul;Jaali;Gum arabic tree,medium,,Leading species in Yelahanka zone (OpenCity)
+Cassia fistula,Indian laburnum;Golden shower;Kakke;Amaltas,medium,,
+Artocarpus heterophyllus,Jackfruit;Halasu;Jack tree,large,,
+Syzygium cumini,Jamun;Nerale;Java plum;Black plum,large,,
+Cocos nucifera,Coconut;Tengu;Tengina mara;Coconut palm,medium,,
+Others,Others;Other;Unknown;Unidentified;NA,medium,,

@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# data is downloaded or generated, never committed
+data/raw/**/*
+!data/raw/**/README.txt
+data/demo/
+data/processed/
+data/_cache/
+reports/
+
+# web (web/dist is kept on purpose: teammates without Node.js can still run `python -m stormrisk serve`)
+web/node_modules/
+
+# secrets
+.env
+
+# local backups and the proof folder (large data copies and third-party papers; kept on the team PC)
+data/_backup/
+Proof of sources/*
+!Proof of sources/Sources index.xlsx

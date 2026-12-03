@@ -1,0 +1,62 @@
+# Direct links to OpenCity (data.opencity.in) resources the project uses.
+# Checked October 2026. If a link breaks, run:
+#   python -m stormrisk download opencity --list <dataset-slug>
+# to list the current files of a dataset, then update the URL here.
+# OpenCity asks research users to email opencity@oorvani.in, credit OpenCity, and share the paper link.
+
+flood_spots:
+  dataset: flooding-locations-in-bengaluru-urban
+  files:
+    - name: ksrsac_vulnerable_points.kml
+      url: https://data.opencity.in/dataset/b03218ea-4b7c-4fa9-ab67-b9054d7ecc4c/resource/a7d8a01f-1fbc-41e1-85f0-f15ea16b2d27/download/6b3c63b0-f461-4e9c-a2c2-006f734c5b41.kml
+    - name: ksrsac_flood_prone_locations.kml
+      url: https://data.opencity.in/dataset/b03218ea-4b7c-4fa9-ab67-b9054d7ecc4c/resource/d90fe768-caba-4c6e-b6b5-a75acd5e88a9/download/00fb1229-dcfd-4f59-813f-885e0c629add.kml
+    - name: ksrsac_low_lying_areas.kml
+      url: https://data.opencity.in/dataset/b03218ea-4b7c-4fa9-ab67-b9054d7ecc4c/resource/62ceac3b-f6e2-4dd1-ae9f-be80b1f2fda8/download/8e87a2fc-e014-4c6e-81f1-d5cb4db57a46.kml
+
+drains:
+  dataset: bengaluru-stormwater-drains-maps
+  files:
+    - name: swd_primary_2022.kml
+      url: https://data.opencity.in/dataset/fc97e05c-c54b-44e9-8d98-7663ee887922/resource/114758e9-c356-46e0-afdb-e1d52f972863/download/03eea514-d4bf-4cd9-8c7b-f904b1ea83f2.kml
+    - name: swd_secondary_2022.kml
+      url: https://data.opencity.in/dataset/fc97e05c-c54b-44e9-8d98-7663ee887922/resource/4b26cd1b-7956-418d-92e4-35275caf547a/download/7033efa5-2382-4e4a-8884-5715698eac71.kml
+    - name: swd_tertiary_2022.kml
+      url: https://data.opencity.in/dataset/fc97e05c-c54b-44e9-8d98-7663ee887922/resource/aa20362c-9769-46dc-9a88-c100504f6d4e/download/79494624-2682-4f31-a0e5-2fa26b867304.kml
+
+gauges:
+  dataset: list-of-automated-weater-stations-aws-in-bengaluru-urban-rural-districts
+  files:
+    - name: ksndmc_trg_locations_bengaluru_urban.kml
+      url: https://data.opencity.in/dataset/2b1fe5d6-933b-43a7-a0bd-8b2e7e624c82/resource/525d8f3c-67a5-4a00-a072-65b96635cb89/download/c5ca0f85-617e-47f4-925f-d14cb01ed242.kml
+    - name: ksndmc_aws_list.csv
+      url: https://data.opencity.in/dataset/2b1fe5d6-933b-43a7-a0bd-8b2e7e624c82/resource/f7df68b1-2621-4786-8e3b-bfe81efa03ab/download/f782dd0d-7e10-4c34-ab8e-a1addbd22321.csv
+
+trees:
+  dataset: bengaluru-tree-census-data
+  files:
+    - name: tree_census_july_2026.zip
+      url: https://data.opencity.in/dataset/9151032e-4423-4697-81a2-e29018a4facd/resource/368572d6-e3dc-4088-acd8-a243c440ebea/download/bbmp_tree_census_july_2026.zip
+
+wards:
+  dataset: bbmp-wards-delimitation-2023
+  files:
+    - name: bbmp_wards_2023_final_225.kml
+      url: https://data.opencity.in/dataset/7b492849-a5cb-439b-89e9-e03522055e6a/resource/7857d752-dda4-4e5e-b9e6-53146372f86b/download/b272c5b2-3e66-4b0f-a59f-35ec7b4caa1e.kml
+
+complaints:
+  dataset: bbmp-grievances-data
+  files:
+    # Only the 2025 file has a known direct link; the others are resolved through the CKAN API by resource id.
+    - name: grievances_2020.csv
+      resource_id: 58808356-4b0a-4b02-9d70-75993b4dcd1c
+    - name: grievances_2021.csv
+      resource_id: bada528d-f4f5-4ace-9dd1-8ac459fe350b
+    - name: grievances_2022.csv
+      resource_id: e44f1808-4923-4390-b62c-710d19ab876b
+    - name: grievances_2023.csv
+      resource_id: fae120ab-d95c-4281-aa86-5bf694712472
+    - name: grievances_2024.csv
+      resource_id: 2a3f29ef-a7a1-4fc3-b125-cbcc958a89d1
+    - name: grievances_2025.csv
+      url: https://data.opencity.in/dataset/54344a76-a37a-4d05-961c-df9bac5494ad/resource/1342a93b-9a61-4766-9c34-c8357b7926c2/download/b0d6e9ff-5eef-48bf-ba86-985dbe8112d1.csv
